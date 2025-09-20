@@ -1,0 +1,87 @@
+<div class="divide-y divide-gray-200 overflow-hidden rounded-lg bg-white shadow mt-6">
+  <div class="px-2 py-2 sm:px-3">
+    <div class="grid grid-cols-8 gap-4 mt-4">
+      <!-- Branch Name -->
+      <input
+        type="text"
+        [(ngModel)]="branchName"
+        (keyup.enter)="search()"
+        placeholder="Branch Name"
+        class="input-box"
+      />
+
+      <!-- Contact No -->
+      <input
+        type="text"
+        [(ngModel)]="contactNo"
+        (keyup.enter)="search()"
+        placeholder="Contact No"
+        class="input-box"
+      />
+
+      <!-- Vendor Code -->
+      <input
+        type="text"
+        [(ngModel)]="vendorCode"
+        (keyup.enter)="search()"
+        placeholder="Vendor Code"
+        class="input-box"
+      />
+
+      <!-- Vendor Status -->
+      <select (change)="onChangedstatus($event)" class="input-box">
+        <option value="" disabled selected>Vendor Status</option>
+        <option *ngFor="let x of vendorStatus" [value]="x.key">
+          {{ x.name }}
+        </option>
+      </select>
+
+      <!-- Choose a Service -->
+      <select (change)="onChangeService($event)" class="input-box">
+        <option value="" disabled selected>Choose a Service</option>
+        <option *ngFor="let x of serviceCategories" [value]="x._id">
+          {{ x.name }}
+        </option>
+      </select>
+
+      <!-- Choose a state -->
+      <select (change)="onChangestate($event)" class="input-box">
+        <option value="" disabled selected>Choose a state</option>
+        <option *ngFor="let x of states" [value]="x._id">
+          {{ x.name }}
+        </option>
+      </select>
+
+      <!-- Choose a district -->
+      <select (change)="onChangedistrict($event)" class="input-box">
+        <option value="" disabled selected>Choose a District</option>
+        <option *ngFor="let x of districts" [value]="x._id">
+          {{ x.name }}
+        </option>
+      </select>
+
+      <!-- Search & Reset -->
+      <div class="flex">
+        <button
+          (click)="search()"
+          class="text-white bg-blue-900 hover:bg-blue-800 font-medium rounded-lg text-sm px-5 py-2.5"
+        >
+          Search
+        </button>
+        <svg
+          (click)="clear()"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 26 26"
+          fill="currentColor"
+          class="ml-3 mt-1 w-10 h-8 text-black cursor-pointer"
+        >
+          <path
+            fill-rule="evenodd"
+            d="M4.755 10.059a7.5 7.5 0 0112.548-3.364l1.903 1.903h-3.183a.75.75 0 100 1.5h4.992a.75.75 0 00.75-.75V4.356a.75.75 0 00-1.5 0v3.18l-1.9-1.9A9 9 0 003.306 9.67a.75.75 0 101.45.388zm15.408 3.352a.75.75 0 00-.919.53 7.5 7.5 0 01-12.548 3.364l-1.902-1.903h3.183a.75.75 0 000-1.5H2.984a.75.75 0 00-.75.75v4.992a.75.75 0 001.5 0v-3.18l1.9 1.9a9 9 0 0015.059-4.035.75.75 0 00-.53-.918z"
+            clip-rule="evenodd"
+          />
+        </svg>
+      </div>
+    </div>
+  </div>
+</div>

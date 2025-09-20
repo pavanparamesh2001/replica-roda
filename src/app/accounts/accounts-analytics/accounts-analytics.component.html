@@ -1,0 +1,142 @@
+<div class="admin-dashboard">
+  <div class="dashboard-header">
+    <h1>Admin Dashboard</h1>
+  </div>
+
+  <!-- Stats Cards -->
+  <div class="stats-grid">
+    <!-- Total Service Cost (Linear) -->
+    <div class="stat-card linear">
+      <div class="stat-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M7 14L12 9L17 14" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="stat-content">
+        <div class="stat-value">₹{{ dashboardStats.totalLinear }}</div>
+        <div class="stat-label">Total Service Cost</div>
+        <div class="stat-type">(Linear)</div>
+        <div class="stat-period">Till date</div>
+      </div>
+    </div>
+
+    <!-- Total Service Cost (Non-linear) -->
+    <div class="stat-card nonlinear">
+      <div class="stat-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="12" cy="12" r="3" stroke="white" stroke-width="2"/>
+          <path d="M12 1v6m0 6v6m11-7h-6m-6 0H1" stroke="white" stroke-width="2"/>
+        </svg>
+      </div>
+      <div class="stat-content">
+        <div class="stat-value">₹{{ dashboardStats.totalNonLinear }}</div>
+        <div class="stat-label">Total Service Cost</div>
+        <div class="stat-type">(Non-linear)</div>
+        <div class="stat-period">Till date</div>
+      </div>
+    </div>
+
+    <!-- Average Service Cost (Linear) -->
+    <div class="stat-card average-linear">
+      <div class="stat-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2L15 8H21L16 13L18 20L12 16L6 20L8 13L3 8H9L12 2Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="stat-content">
+        <div class="stat-value">₹{{ dashboardStats.averageLinear }}</div>
+        <div class="stat-label">Average Service Cost</div>
+        <div class="stat-type">(Linear)</div>
+        <div class="stat-period">Till date</div>
+      </div>
+    </div>
+
+    <!-- Average Service Cost (Non-linear) -->
+    <div class="stat-card average-nonlinear">
+      <div class="stat-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 5V19M5 12L19 12" stroke="white" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="stat-content">
+        <div class="stat-value">₹{{ dashboardStats.averageNonLinear }}</div>
+        <div class="stat-label">Average Service Cost</div>
+        <div class="stat-type">(Non-linear)</div>
+        <div class="stat-period">Till date</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Year Selector -->
+  <div class="controls-section">
+    <div class="year-selector">
+      <label for="yearSelect">Select Year</label>
+      <select id="yearSelect" [(ngModel)]="selectedYear" (change)="onYearChange()" class="year-dropdown">
+        <option *ngFor="let year of years" [value]="year">{{ year }}</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Chart Section -->
+  <div class="chart-section">
+    <h2>Total Service Cost</h2>
+    
+    <!-- Chart Legend -->
+    <div class="chart-legend">
+      <div class="legend-item">
+        <span class="legend-color linear-color"></span>
+        <span class="legend-text">LINEAR</span>
+      </div>
+      <div class="legend-item">
+        <span class="legend-color nonlinear-color"></span>
+        <span class="legend-text">NONLINEAR</span>
+      </div>
+    </div>
+
+    <!-- Bar Chart -->
+    <div class="chart-container">
+      <div class="chart-y-axis">
+        <div class="y-axis-label">Cost</div>
+        <div class="y-axis-values">
+          <span>7,00,000</span>
+          <span>6,00,000</span>
+          <span>5,00,000</span>
+          <span>4,00,000</span>
+          <span>3,00,000</span>
+          <span>2,00,000</span>
+          <span>1,00,000</span>
+          <span>0</span>
+        </div>
+      </div>
+      
+      <div class="chart-bars">
+        <div class="chart-grid-lines">
+          <div class="grid-line" *ngFor="let line of [0,1,2,3,4,5,6,7]"></div>
+        </div>
+        
+        <div *ngFor="let data of chartData; let i = index" class="bar-group" 
+             [style.animation-delay.ms]="i * 100">
+          <div class="bars">
+            <div 
+              class="bar linear-bar" 
+              [class.animate]="animateChart"
+              [style.height.px]="animateChart ? (data.linear / getMaxValue() * 220) : 0"
+              [title]="'Linear: ₹' + formatNumber(data.linear)"
+              [attr.data-value]="formatNumber(data.linear)">
+              <div class="bar-tooltip">₹{{ formatNumber(data.linear) }}</div>
+            </div>
+            <div 
+              class="bar nonlinear-bar" 
+              [class.animate]="animateChart"
+              [style.height.px]="animateChart ? (data.nonlinear / getMaxValue() * 220) : 0"
+              [title]="'Non-linear: ₹' + formatNumber(data.nonlinear)"
+              [attr.data-value]="formatNumber(data.nonlinear)">
+              <div class="bar-tooltip">₹{{ formatNumber(data.nonlinear) }}</div>
+            </div>
+          </div>
+          <div class="bar-label">{{ data.month }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

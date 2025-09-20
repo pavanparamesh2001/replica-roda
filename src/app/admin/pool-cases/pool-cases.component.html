@@ -1,0 +1,354 @@
+
+<!-- pool-cases.component.html -->
+<div class="py-6">
+    <div class="px-4 sm:px-6 lg:px-8">
+    <div class="sm:flex sm:items-center mb-8">
+    <div class="sm:flex-auto">
+        <h1 class="text-xl font-semibold text-gray-900">Pool Cases</h1>
+    </div>
+    </div>
+
+    <div class="grid grid-cols-5 gap-6">
+      <div class="mt-10 mb-6">
+        <input type="text" [(ngModel)]="filterCasePool.case_id"
+          class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+          placeholder="Case ID" required />
+      </div>
+      <div class="mt-10 mb-6">
+        <input type="text" [(ngModel)]="filterCasePool.vehicleNumber"
+          class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+          placeholder="Vehicle Number" required />
+      </div>
+      <div class="mt-10 mb-6">
+        <input type="text" [(ngModel)]="filterCasePool.policyNumber"
+          class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+          placeholder="Policy Number" required />
+      </div>
+      <div class="mt-10 mb-6">
+        <input type="text" [(ngModel)]="filterCasePool.contactNumber"
+          class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+          placeholder="Contact Number" required />
+      </div>
+      <div class="mt-10 mr-5">
+        <div class="flex">
+        <button (click)="filterCasePoolEntries()"
+          class=" text-white bg-blue-900 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm w-full px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-gray-800">
+          Search
+        </button>
+        </div>
+      </div>
+    </div>
+
+ <!-- casePoolTypeFilteration start-->
+<div  class="grid grid-cols-4 gap-6">
+  <div class="mt-5 mb-8  ">
+     <button (click)="searchPoolCases('ROC')" type="button" class="rounded-full w-full inline-flex items-center px-3 py-1 text-sm font-medium text-center text-white bg-blue-500 hover:bg-blue-600 focus:ring-4 focus:outline-none focus:ring-blue-300 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800">
+     <b class="ml-4 text-white">ROC</b>
+     <span class="inline-flex justify-center items-center ml-2 w-4 h-4 text-xs font-semibold text-blue-800 bg-blue-200 rounded-full p-4">
+     {{ casePoolTypeCounts?.rocCount }}
+     </span>
+     </button>
+  </div>
+  <div class="mt-5 mb-8 ">
+     <button type="button"  (click)="searchPoolCases('REAL')" class="rounded-full w-full inline-flex items-center px-5 py-1 text-sm font-medium text-center text-white bg-yellow-400 hover:bg-yellow-600 focus:ring-4 focus:outline-none focus:ring-yellow-300 dark:bg-yellow-600 dark:hover:bg-yellow-700 dark:focus:ring-yellow-800">
+     <b class="ml-4 text-black">REAL</b>
+     <span class="inline-flex justify-center items-center ml-2 w-4 h-4 text-xs font-semibold text-blue-800 bg-yellow-200 rounded-full p-4">
+     {{casePoolTypeCounts?.realCount}}
+     </span>
+     </button>
+  </div>
+  <div class="mt-5 mb-8 ">
+     <button  (click)="searchPoolCases('LOW')" type="button" class="rounded-full w-full inline-flex items-center px-5 py-1 text-sm font-medium text-center text-white bg-green-400 hover:bg-green-600 focus:ring-4 focus:outline-none focus:ring-green-300 dark:bg-green-600 dark:hover:bg-green-700 dark:focus:ring-blue-800">
+     <b class="ml-4 text-white">LOW</b>
+     <span class="inline-flex justify-center items-center ml-2 w-4 h-4 text-xs font-semibold text-white bg-green-700 rounded-full p-4">
+     {{casePoolTypeCounts?.lowCount}}
+     </span>
+     </button>
+  </div>
+  <div class="mt-5 mb-8">
+     <button (click)="searchPoolCases('ALL')" type="button" class="rounded-full w-full inline-flex items-center px-3 py-1 text-sm font-medium text-center text-white bg-orange-400 hover:bg-orange-600 focus:ring-4 focus:outline-none focus:ring-orange-300 dark:bg-orange-600 dark:hover:bg-orange-700 dark:focus:ring-orange-800">
+     <b class="ml-4 text-white">ALL</b>
+     <span class="inline-flex justify-center items-center ml-2 w-4 h-4 text-xs font-semibold text-blue-800 bg-red-200 rounded-full p-4">
+     {{casePoolTypeCounts?.allCount}}
+     </span>
+     </button>
+  </div>
+</div>
+
+<!-- casePoolTypeFilteration end-->
+
+<div class="mt-8 flex flex-col">
+  <div class="-my-2 -mx-4 overflow-x-auto sm:-mx-6 lg:-mx-8">
+    <div class="inline-block min-w-full py-2 align-middle md:px-6 lg:px-8">
+      <div class="overflow-hidden shadow ring-1 ring-black ring-opacity-5 md:rounded-lg">
+        <table id="myTable" class="min-w-full divide-y divide-gray-300">
+          <thead class="bg-gray-50">
+            <tr>
+              <!-- Case ID Header -->
+              <th scope="col" class="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6">
+                <div class="flex items-center space-x-2">
+                  <svg class="w-4 h-4 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                  </svg>
+                  <span>Case ID</span>
+                </div>
+              </th>
+
+              <!-- Case Status Header -->
+              <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">
+                <div class="flex items-center space-x-2">
+                  <svg class="w-4 h-4 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                  </svg>
+                  <span>Case Status</span>
+                </div>
+              </th>
+
+              <!-- Transfer Remarks Header -->
+              <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">
+                <div class="flex items-center space-x-2">
+                  <svg class="w-4 h-4 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+                  </svg>
+                  <span>Transfer Remarks</span>
+                </div>
+              </th>
+
+              <!-- Transferred By Header -->
+              <th scope="col" class="text-left text-sm font-semibold text-gray-900">
+                <div class="flex items-center space-x-2">
+                  <svg class="w-4 h-4 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                  </svg>
+                  <span>Transferred By</span>
+                </div>
+              </th>
+
+              <!-- Actions Header -->
+              <th scope="col" class="text-left text-sm font-semibold text-gray-900">
+                <div class="flex items-center space-x-2">
+                  <svg class="w-4 h-4 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z"></path>
+                  </svg>
+                  <span>Actions</span>
+                </div>
+              </th>
+            </tr>
+          </thead>
+                <tbody class="divide-y divide-gray-200 bg-white">
+                 <tr *ngFor="let case of openCasePoolEntries">
+                    <td class="cursor-pointer whitespace-nowrap px-3 py-4 text-sm text-gray-500 sm:pl-6">
+                      <div class="text-gray-900">{{case.caseId?.caseId}}</div>
+                    </td>
+                    <td class=" whitespace-nowrap px-3 py-4 text-sm text-gray-500">
+                      <div>
+                     <span [ngClass]="{
+  'bg-yellow-200 text-yellow-800': case.caseId?.status === 'ACTD',
+  'bg-blue-500 text-white': case.caseId?.status === 'REG',
+  'bg-green-400 text-white': case.caseId?.status === 'COMPLETED',
+  'bg-red-100 text-red-800': case.caseId?.status === 'CANCELLED',
+  'bg-green-300 text-green-800': case.caseId?.status === 'ROC'
+}" class="inline-flex rounded-full px-2 text-xs font-semibold leading-5">
+  {{case.caseId.status}}
+</span>
+                      </div>
+                      </td>
+                    <td class="w-1/5 whitespace-normal py-4 px-3 text-sm ">
+                      <button (click)="viewRemarks(case.transferRemarks)" type="button" class="inline-block px-6 py-2.5 bg-gray-200 text-gray-700 font-medium text-xs leading-tight uppercase rounded-full shadow-md hover:bg-gray-300 hover:shadow-lg focus:bg-gray-300 focus:shadow-lg focus:outline-none focus:ring-0 active:bg-gray-400 active:shadow-lg transition duration-150 ease-in-out">View Remarks</button>
+                    </td>
+                    <td class="whitespace-nowrap py-4 text-sm text-gray-500"><b class="text-base text-red-900">{{case.transferredBy.name| uppercase}}</b></td>
+                    <td class=" whitespace-nowrap px-3 py-4 text-sm text-gray-500">
+                      <div>
+                        <span class="inline-flex rounded-full bg-green-100 px-2 text-xs font-semibold leading-5 text-green-800">{{case?.casePoolType || 'NA'}}</span>
+                      </div>
+                    </td>
+                   <td class="justify-center whitespace-nowrap px-3 py-4 text-sm font-medium flex space-x-2 items-center">
+  <!-- Detailed View Button -->
+  <button (click)="navigateToDetailedView(case)" 
+    class="px-3 py-1 bg-gray-100 rounded-full text-xs font-semibold shadow-sm hover:shadow-md text-blue-800 hover:bg-gray-200 transition-all duration-200">
+    DETAILED VIEW
+  </button>
+
+  <!-- Go to Dashboard Icon Button -->
+  <button class="text-gray-500 hover:text-gray-700" [routerLink]="['/agent/case-dashboard']">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
+      ></path>
+    </svg>
+  </button>
+</td>
+
+                  </tr>
+                </tbody>
+              </table>
+        </div>
+      </div>
+    </div>
+</div>
+
+<!-- Detailed View Modal -->
+<div *ngIf="showModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
+  <div class="bg-white w-full max-w-6xl mx-4 p-6 rounded-lg shadow-lg overflow-y-auto max-h-[90vh] relative">
+    
+    <!-- Close Button -->
+    <button (click)="closeModal()" class="absolute top-4 right-4 text-2xl text-gray-500 hover:text-gray-700 z-10">
+      ✕
+    </button>
+    
+    <!-- Title -->
+    <h1 class="text-2xl font-bold text-center text-gray-700 mb-6" style="color: #8b4513;">Case Details</h1>
+    
+    <!-- Case Details Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm mb-6">
+      <ng-container *ngIf="selectedCase">
+        <div *ngFor="let item of [
+          { label: 'Case Id', value: selectedCase.caseId },
+          { label: 'Policy Number', value: selectedCase.policyNumber || '--' },
+          { label: 'Vehicle Number', value: selectedCase.vehicleNumber || 'kl1234' },
+          { label: 'Selling Dealer', value: selectedCase.sellingDealer || '' },
+          { label: 'Vehicle Type', value: selectedCase.vehicleType },
+          { label: 'Customer Name', value: selectedCase.customerName },
+          { label: 'Customer No', value: selectedCase.customerNumber },
+          { label: 'Secondary Phone', value: selectedCase.secondaryPhone },
+          { label: 'Case Location', value: selectedCase.caseLocation },
+          { label: 'Location Type', value: selectedCase.locationType },
+          { label: 'Status', value: selectedCase.status },
+          { label: 'State', value: selectedCase.state },
+          { label: 'Odometer Reading', value: selectedCase.odometerReading },
+          { label: 'District', value: selectedCase.district },
+          { label: 'Agent Name', value: selectedCase.agentName },
+          { label: 'Vehicle Model', value: selectedCase.vehicleModel },
+          { label: 'Feedback', value: selectedCase.feedback },
+          { label: 'Issue', value: selectedCase.issue },
+          { label: 'Case Source', value: selectedCase.caseSource },
+          { label: 'Description', value: selectedCase.description }
+        ]" class="bg-gray-50 border border-gray-200 rounded p-3 shadow-sm">
+          <div class="text-xs text-gray-500 mb-1">{{ item.label }}</div>
+          <div class="font-medium text-gray-800 break-words text-sm">{{ item.value }}</div>
+        </div>
+      </ng-container>
+    </div>
+
+    <!-- Case History Section -->
+    <div class="bg-white border border-gray-200 rounded-lg p-4 shadow-sm mb-6">
+      <h3 class="text-lg font-semibold text-gray-700 mb-4">Case History</h3>
+      
+      <div class="mb-4 text-sm text-gray-800 grid grid-cols-2 gap-2">
+        <p><strong>State:</strong> {{ caseState }}</p>
+        <p><strong>District:</strong> {{ caseDistrict }}</p>
+        <p><strong>Dealer:</strong> {{ dealerName }}</p>
+      </div>
+      
+      <div *ngIf="statusLogList?.length; else noHistory" class="space-y-2">
+        <div *ngFor="let entry of statusLogList" class="text-sm text-gray-700 border-t pt-2">
+          <div class="flex items-center space-x-2">
+            <span class="text-red-700 font-bold">{{ entry.status }}</span>
+            <span class="text-blue-600">{{ entry.date }}</span>
+          </div>
+        </div>
+      </div>
+      
+      <ng-template #noHistory>
+        <p class="text-gray-400 text-sm">No status history available.</p>
+      </ng-template>
+    </div>
+
+  <!-- Service Details + Communication Feed Section (Side by Side) -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mt-6">
+  
+  <!-- Service Details Section -->
+  <div class="bg-white border border-gray-200 rounded-lg p-4 shadow-sm">
+    <h3 class="text-lg font-semibold text-gray-700 mb-4">Service Details</h3>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div *ngFor="let service of caseService" 
+           class="bg-orange-50 border border-orange-200 rounded-lg p-4 cursor-pointer hover:bg-orange-100 transition-colors"
+           (click)="caseServiceHistory = true">
+
+        <div class="space-y-2 text-sm">
+          <div class="grid grid-cols-2 gap-2">
+            <div><strong class="text-gray-700">Service Id:</strong></div>
+            <div class="text-gray-600">{{ service?.caseServiceId }}</div>
+
+            <div><strong class="text-gray-700">Service Type:</strong></div>
+            <div class="text-gray-600">{{ service?.service?.name }}</div>
+
+            <div><strong class="text-gray-700">Description:</strong></div>
+            <div class="text-gray-600">{{ service?.service?.description }}</div>
+
+            <div><strong class="text-gray-700">Created At:</strong></div>
+            <div class="text-gray-600">{{ service?.service?.createdAt | date : "d/M/yyyy h:mm a" }}</div>
+
+            <div><strong class="text-gray-700">Issue:</strong></div>
+            <div class="text-gray-600">{{ service?.issue }}</div>
+
+            <div><strong class="text-gray-700">Vendor Name:</strong></div>
+            <div class="text-gray-600">{{ service?.vendor?.vendor?.name }}</div>
+
+            <div><strong class="text-gray-700">Vendor Code:</strong></div>
+            <div class="text-gray-600">{{ service?.vendor?.vendor?.vendorCode }}</div>
+
+            <div><strong class="text-gray-700">Contact Person:</strong></div>
+            <div class="text-gray-600">{{ service?.vendor?.vendor?.contactPerson }}</div>
+
+            <div><strong class="text-gray-700">Payment Mode:</strong></div>
+            <div class="text-gray-600">{{ service?.paymentMode }}</div>
+
+            <div><strong class="text-gray-700">Payment Status:</strong></div>
+            <div class="text-gray-600">{{ service?.paymentStatus }}</div>
+
+            <div><strong class="text-gray-700">Payment Amount:</strong></div>
+            <div class="text-gray-600">{{ service?.paymentAmount }}</div>
+
+            <div><strong class="text-gray-700">Contact No:</strong></div>
+            <div class="text-gray-600">{{ service?.vendor?.vendor?.contactNo?.primary }}</div>
+
+            <div><strong class="text-gray-700">Agent Name:</strong></div>
+            <div class="text-gray-600">{{ service?.vendor?.vendor?.createdBy?.name }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Service History Timeline (shown when service is clicked) -->
+    <div *ngIf="caseServiceHistory && statusSeriveLogList?.length" class="mt-6 border-t pt-4">
+      <h4 class="text-md font-semibold text-gray-700 mb-3">Service History</h4>
+
+      <div class="space-y-3">
+        <div *ngFor="let status of statusSeriveLogList" class="flex items-start space-x-3">
+          <div class="w-2 h-2 bg-blue-500 rounded-full mt-2"></div>
+          <div class="flex-1">
+            <div class="text-sm">
+              <span class="font-bold text-red-800">{{ status.status }}</span>
+              <span class="text-blue-800 ml-2">at {{ status.updatedAt | date : "medium" }}</span>
+              <span class="text-green-600 ml-2">Agent: {{ status.user.name }}</span>
+            </div>
+            <div class="text-xs text-gray-600 mt-1">
+              <strong>Remarks: </strong>{{ status.referenceId?.serviceRemarks || status.referenceId?.arrivedAtRemarks || status.referenceId?.resolvedAtRemarks || 'No remarks' }}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- No Service History Message -->
+    <div *ngIf="caseServiceHistory && !statusSeriveLogList?.length" class="mt-6 text-center py-4">
+      <p class="text-gray-500">No Service History</p>
+    </div>
+  </div>
+
+  <!-- Communication Feed Section -->
+  <div class="bg-white border border-gray-200 rounded-lg p-4 shadow-sm h-[100%]">
+    <app-service-communication-feed [serviceId]="selectedCase?.caseId"></app-service-communication-feed>
+  </div>
+</div>
+
+  </div>
+</div>
+
+</div>
+</div>

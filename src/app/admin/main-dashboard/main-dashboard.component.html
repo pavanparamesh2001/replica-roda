@@ -1,0 +1,77 @@
+
+<div class="p-6">
+  <!-- Title -->
+  <h1 class="text-2xl font-bold mb-2">Admin Dashboard</h1>
+  <p class="text-gray-600 mb-6">Agent Analytics</p>
+
+  <!-- Stats Cards -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+    <div class="bg-blue-100 p-6 rounded-lg shadow flex flex-col items-center">
+      <div class="text-blue-500 text-3xl mb-2">👤</div>
+      <div class="text-2xl font-bold">{{ totalCases }}</div>
+      <p class="text-gray-600">Total Cases</p>
+      <button class="mt-2 px-3 py-1 bg-white text-gray-500 rounded-full shadow text-sm">Till date</button>
+    </div>
+
+    <div class="bg-yellow-100 p-6 rounded-lg shadow flex flex-col items-center">
+      <div class="text-yellow-500 text-3xl mb-2">➕</div>
+      <div class="text-2xl font-bold">{{ totalServices }}</div>
+      <p class="text-gray-600">Total Services</p>
+      <button class="mt-2 px-3 py-1 bg-white text-gray-500 rounded-full shadow text-sm">Till date</button>
+    </div>
+
+    <div class="bg-red-100 p-6 rounded-lg shadow flex flex-col items-center">
+      <div class="text-red-500 text-3xl mb-2">⭐</div>
+      <div class="text-2xl font-bold">{{ feedbackRating }}</div>
+      <p class="text-gray-600">Feedback Rating</p>
+      <button class="mt-2 px-3 py-1 bg-white text-gray-500 rounded-full shadow text-sm">Till date</button>
+    </div>
+
+    <div class="bg-green-100 p-6 rounded-lg shadow flex flex-col items-center">
+      <div class="text-green-500 text-3xl mb-2">📈</div>
+      <div class="text-2xl font-bold">{{ feedbackPercent }}%</div>
+      <p class="text-gray-600">Feedback %</p>
+      <button class="mt-2 px-3 py-1 bg-white text-gray-500 rounded-full shadow text-sm">Till date</button>
+    </div>
+  </div>
+
+  <!-- Graphs Section -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <!-- Incidents -->
+    <div class="bg-white rounded-lg shadow p-6">
+      <h2 class="text-lg font-semibold mb-4">Total Number of Incidents</h2>
+      <div class="flex gap-4 mb-4">
+        <select class="border rounded px-2 py-1">
+          <option>Monthly</option>
+          <option>Yearly</option>
+        </select>
+        <select class="border rounded px-2 py-1">
+          <option>2025</option>
+          <option>2024</option>
+        </select>
+        <select class="border rounded px-2 py-1">
+          <option>All Agents</option>
+          <option>Agent 1</option>
+          <option>Agent 2</option>
+        </select>
+      </div>
+      <canvas id="incidentsChart" height="150"></canvas>
+    </div>
+
+    <!-- Services -->
+    <div class="bg-white rounded-lg shadow p-6">
+      <h2 class="text-lg font-semibold mb-4">Total Number of Services</h2>
+      <div class="flex gap-4 mb-4">
+        <select class="border rounded px-2 py-1">
+          <option>Monthly</option>
+          <option>Yearly</option>
+        </select>
+        <select class="border rounded px-2 py-1">
+          <option>2025</option>
+          <option>2024</option>
+        </select>
+      </div>
+      <canvas id="servicesChart" height="150"></canvas>
+    </div>
+  </div>
+</div>

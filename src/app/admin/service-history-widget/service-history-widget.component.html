@@ -1,0 +1,206 @@
+
+<div class="flex justify-left mt-10">
+  <div class="block p-6 rounded-lg shadow-lg w-96 ml-6 mr-6">
+    <h1 class="block text-2xl mb-6 justify-center"><b>Service Details</b></h1>
+    <div
+      class="flex justify-left mt-6 overflow-x-auto scrollbar-thin scrollbar-thumb-gray-400 scrollbar-track-gray-100 scrollbar-thumb-rounded-full"
+    >
+      <div class="grid grid-cols-4">
+        <div
+          class="block p-6 grid-rows-2 mt-6 rounded-lg bg-orange-50 shadow-lg bg-white w-60 mr-10 h-80 overflow-y-auto scrollbar-thin scrollbar-thumb-gray-400 scrollbar-track-gray-100 scrollbar-thumb-rounded-full"
+          (click)="serviceHistory(service)"
+          *ngFor="let service of caseService"
+        >
+          <div class="grid grid-cols-1">
+            <div class="grid grid-cols-2">
+              <div>
+                <b class="text-gray-800">Service Id</b>
+              </div>
+              <div>
+                <label class="inline-block mb-2 text-gray-500">{{
+                  service?.caseServiceId
+                }}</label>
+              </div>
+              <div>
+                <b class="text-gray-800">Service Type</b>
+              </div>
+              <div>
+                <label class="inline-block mb-2 text-gray-500">{{
+                  service?.service?.name
+                }}</label>
+              </div>
+              <div>
+                <b class="text-gray-800">Description</b>
+              </div>
+              <div>
+                <label class="inline-block mb-2 text-gray-500">{{
+                  service?.service?.description
+                }}</label>
+              </div>
+              <div>
+                <b class="text-gray-800">CreatedAt</b>
+              </div>
+              <div>
+                <label class="inline-block mb-2 text-gray-500">{{
+                  service?.service?.createdAt | date : "d/M/yyyy h:mm a"
+                }}</label>
+              </div>
+              <div>
+                <b class="text-gray-800">Issue</b>
+              </div>
+              <div>
+                <label class="inline-block mb-2 text-gray-500">{{
+                  service?.issue
+                }}</label>
+              </div>
+              <div>
+                <b class="text-gray-800">Vendor Name</b>
+              </div>
+              <div>
+                <label class="inline-block mb-2 text-gray-500">{{
+                  service?.vendor?.vendor?.name
+                }}</label>
+              </div>
+              <div>
+                <b class="text-gray-800">Vendor Code</b>
+              </div>
+              <div>
+                <label class="inline-block mb-2 text-gray-500">{{
+                  service?.vendor?.vendor?.vendorCode
+                }}</label>
+              </div>
+              <div>
+                <b class="text-gray-800">Contact Person</b>
+              </div>
+              <div>
+                <label class="inline-block mb-2 text-gray-500">{{
+                  service?.vendor?.vendor?.contactPerson
+                }}</label>
+              </div>
+              <!-- <div>
+                <b class="text-gray-800">Registration Time</b>
+              </div>
+              <div>
+                <label class="inline-block mb-2 text-gray-500">{{caseData?.createdAt | date:'short'}}</label>
+              </div> -->
+              <!-- <div>
+                <b class="text-gray-800">Activation Time</b>
+              </div>
+              <div>
+                <label class="inline-block mb-2 text-gray-500">{{service?.eta | date:'short'}}</label>
+              </div> -->
+              <div>
+                <b class="text-gray-800">Payment Mode</b>
+              </div>
+              <div>
+                <label class="inline-block mb-2 text-gray-500">{{
+                  service?.paymentMode
+                }}</label>
+              </div>
+              <div>
+                <b class="text-gray-800">Payment Status</b>
+              </div>
+              <div>
+                <label class="inline-block mb-2 text-gray-500">{{
+                  service?.paymentStatus
+                }}</label>
+              </div>
+              <div>
+                <b class="text-gray-800">Payment Amount</b>
+              </div>
+              <div>
+                <label class="inline-block mb-2 text-gray-500">{{
+                  service?.paymentAmount
+                }}</label>
+              </div>
+              <div>
+                <b class="text-gray-800">Contact No</b>
+              </div>
+              <div>
+                <label class="inline-block mb-2 text-gray-500">{{
+                  service?.vendor?.vendor?.contactNo?.primary
+                }}</label>
+              </div>
+              <div>
+                <b class="text-gray-800">Agent Name</b>
+              </div>
+              <div>
+                <label class="inline-block mb-2 text-gray-500">{{
+                  service?.vendor?.vendor?.createdBy?.name
+                }}</label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div
+      *ngIf="caseServiceHistory == true && !statusSeriveLogList?.length"
+      class="flex justify-center mt-10 mb-10"
+    >
+      <div
+        class="block p-6 rounded-lg bg-gray-50 shadow-lg bg-white w-72 ml-14 mr-14"
+      >
+        <h1 class="flex block text-2xl mb-6 justify-center">
+          <b>No Service History</b>
+        </h1>
+      </div>
+    </div>
+    <div
+      *ngIf="caseServiceHistory == true && statusSeriveLogList?.length"
+      class="grid grid-cols-3 justify-center mt-10 mb-10"
+    >
+      <div
+        class="col-span-2 block p-6 rounded-lg bg-gray-50 shadow-lg bg-white mr-6 h-full overflow-y-auto scrollbar-thin scrollbar-thumb-gray-400 scrollbar-track-gray-100 scrollbar-thumb-rounded-full"
+      >
+        <h1 class="flex block text-2xl mb-6 justify-center">
+          <b>Service History</b>
+        </h1>
+        <ul
+          *ngFor="let status of statusSeriveLogList"
+          class="mx-10 mb-8 space-y-4 text-left text-gray-500 dark:text-gray-400"
+        >
+          <li class="flex items-center">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 20 20"
+              fill="currentColor"
+              class="w-5 h-5 mr-3"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M10 18a8 8 0 100-16 8 8 0 000 16zM6.75 9.25a.75.75 0 000 1.5h6.5a.75.75 0 000-1.5h-6.5z"
+                clip-rule="evenodd"
+              />
+            </svg>
+            <div
+              class="text-sm font-normal text-gray-500 dark:text-gray-300 space-x-3"
+            >
+              <b class="text-red-800 text-lg font-serif">{{ status.status }}</b
+              ><b class="space-x-3 font-serif">at</b>
+              <b
+                class="font-semibold text-blue-800 dark:text-white space-x-3 font-serif"
+              >
+                {{ status.updatedAt | date : "medium" }}</b
+              >,<b class="space-x-3 font-serif"> Agent: </b>
+              <b
+                class="break-all font-semibold text-green-400 dark:text-white space-x-3 font-serif"
+                >{{ status.user.name }}</b
+              >
+            </div>
+          </li>
+          <p class="font-serif">
+            <b class="ml-8 text-black font-bold text-black text-lg">Remarks:</b
+            ><b class="text-sm font-serif">
+              {{ serviceStatusRemarks(status) }}</b
+            >
+            <!-- {{ status.referenceId.status == 'ASSIGNED' }}</b> -->
+            <!-- <li class="text-sm font-serif">{{ status.referenceId.arrivedAtRemarks }}</li> -->
+          </p>
+        </ul>
+      </div>
+        <div>
+        <app-service-communication-feed
+          [serviceId]="serviceId"
+        ></app-service-communication-feed>
+      </div>

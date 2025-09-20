@@ -1,0 +1,32 @@
+<!-- Sidebar -->
+<div class="sidebar">
+  <div class="logo-section">
+    <img src="assets/images/log.png" alt="Logo" class="logo" />
+  </div>
+
+  <ul class="nav-list">
+    <li routerLink="/my-cases" routerLinkActive="active">
+      <i class="fas fa-folder-open"></i> My Cases
+    </li>
+    <li routerLink="/case-dashboard" routerLinkActive="active">
+      <i class="fas fa-chart-line"></i> Case Dashboard
+    </li>
+    <li>
+      <a [routerLink]="'/agent/service-dashboard'" routerLinkActive="active" class="flex items-center gap-2">
+        <i class="fas fa-layer-group"></i> Service Dashboard
+      </a>
+    </li>
+    <li routerLink="/troubleshooting" routerLinkActive="active">
+      <i class="fas fa-life-ring"></i> Troubleshooting
+    </li>
+    <li routerLink="/vendor-registration" routerLinkActive="active">
+      <i class="fas fa-users"></i> Vendor Registration
+    </li>
+    <li routerLink="/vendor-services" routerLinkActive="active">
+      <i class="fas fa-briefcase"></i> Vendor Services
+    </li>
+    <li (click)="logout()">
+      <i class="fas fa-sign-out-alt"></i> Logout
+    </li>
+  </ul>
+</div>

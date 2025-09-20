@@ -1,0 +1,68 @@
+
+<div
+  class="divide-y divide-gray-200 overflow-hidden rounded-lg bg-white shadow"
+>
+  <div class="px-2 py-2 sm:px-3">
+    <div class="">
+      <div class="grid grid-cols-6 gap-4">
+        <div class="mt-5 mb-6">
+          <input
+            type="text" (keyup.enter)="search()"
+            [(ngModel)]="policyNumber"
+            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+            placeholder="Policy No."
+            required
+          />
+        </div>
+        <div class="mt-5 mb-6">
+          <input
+            type="text" (keyup.enter)="search()"
+            [(ngModel)]="policyRefNo"
+            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+            placeholder="Policy Ref No."
+            required
+          />
+        </div>
+        <div class="mt-5 mb-6">
+          <input
+            type="text" (keyup.enter)="search()"
+            [(ngModel)]="policyMobileNumber"
+            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+            placeholder="Mobile"
+            required
+          />
+        </div>
+        <div class="mt-5 mb-6">
+          <input
+            type="text" (keyup.enter)="search()"
+            [(ngModel)]="policyAlternativeNumber"
+            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+            placeholder="Alternate No"
+            required
+          />
+        </div>
+        <div class="mt-5 mb-6">
+          <input
+            type="text" (keyup.enter)="search()"
+            [(ngModel)]="policyChassisNumber"
+            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+            placeholder="Chassis No"
+            required
+          />
+        </div>
+        <div class="mt-5 mr-5">
+          <div class="flex">
+          <button
+            (click)="search()"
+            class="text-white bg-blue-900 hover:bg-blue-800 focus:ring-4 focus:outline-none focus:ring-blue-300 font-medium rounded-lg text-sm w-full px-5 py-2.5 text-center dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-gray-800">
+            Search
+          </button>
+          <svg (click)="clear()" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 26 26" fill="currentColor" class="ml-3 mt-2 w-16 h-8">
+            <path fill-rule="evenodd" d="M4.755 10.059a7.5 7.5 0 0112.548-3.364l1.903 1.903h-3.183a.75.75 0 100 1.5h4.992a.75.75 0 00.75-.75V4.356a.75.75 0 00-1.5 0v3.18l-1.9-1.9A9 9 0 003.306 9.67a.75.75 0 101.45.388zm15.408 3.352a.75.75 0 00-.919.53 7.5 7.5 0 01-12.548 3.364l-1.902-1.903h3.183a.75.75 0 000-1.5H2.984a.75.75 0 00-.75.75v4.992a.75.75 0 001.5 0v-3.18l1.9 1.9a9 9 0 0015.059-4.035.75.75 0 00-.53-.918z" clip-rule="evenodd" />
+          </svg>
+        </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

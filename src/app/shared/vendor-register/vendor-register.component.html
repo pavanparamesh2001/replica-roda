@@ -1,0 +1,317 @@
+<div class="vendor-register">
+  <!-- Step Navigation -->
+  <div class="stepper">
+    <div class="step-item" [class.active]="switchType === 'details'" [class.completed]="switchType !== 'details'">
+      <div class="step-number">01</div>
+      <div class="step-title">BASIC DETAILS</div>
+      <div class="step-line" *ngIf="switchType !== 'details'"></div>
+    </div>
+    <div class="step-item" [class.active]="switchType === 'services'" [class.disabled]="switchType === 'details'" [class.completed]="switchType === 'accounts'">
+      <div class="step-number">02</div>
+      <div class="step-title">SERVICES AND LOCATION</div>
+      <div class="step-line" *ngIf="switchType === 'accounts'"></div>
+    </div>
+    <div class="step-item" [class.active]="switchType === 'accounts'" [class.disabled]="switchType !== 'accounts'">
+      <div class="step-number">03</div>
+      <div class="step-title">ACCOUNTS</div>
+    </div>
+  </div>
+
+  <!-- Vendor Details -->
+  <form *ngIf="switchType === 'details'" [formGroup]="vendorRegisterForm" (ngSubmit)="onSaveAndNext()">
+    <div class="form-container">
+      <!-- Row 1: Vendor Name, Email, Vendor Code, Contact Person -->
+      <div class="form-row">
+        <div class="form-group">
+          <label>
+            <span class="required">*</span> Vendor Name
+          </label>
+          <input type="text" formControlName="name" placeholder="Name" class="form-input" />
+          <div class="error-message" *ngIf="name.invalid && (name.dirty || name.touched)">
+            Vendor Name is required.
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" formControlName="email" placeholder="Email" class="form-input" (blur)="validateVendorEmail($event)" />
+          <div class="error-message" *ngIf="email.invalid && (email.dirty || email.touched)">
+            Invalid email format.
+          </div>
+          <div class="error-message" *ngIf="existingVendorEmail">Email already exists.</div>
+        </div>
+
+        <div class="form-group">
+          <label>
+            <span class="required">*</span> Vendor Code
+          </label>
+          <input type="text" formControlName="vendorCode" placeholder="Vendor code" class="form-input" (blur)="validateVendorCode($event)" />
+          <div class="error-message" *ngIf="vendorCode.invalid && (vendorCode.dirty || vendorCode.touched)">
+            Vendor Code is required.
+          </div>
+          <div class="error-message" *ngIf="existingVendorCode">Vendor Code already exists.</div>
+        </div>
+
+        <div class="form-group">
+          <label>
+            <span class="required">*</span> Contact Person
+          </label>
+          <input type="text" formControlName="contactPerson" placeholder="Contact person" class="form-input" />
+          <div class="error-message" *ngIf="contactPerson.invalid && (contactPerson.dirty || contactPerson.touched)">
+            Contact Person is required.
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 2: Contact Person DOB, Primary Contact, Secondary Contact, WhatsApp No -->
+      <div class="form-row">
+        <div class="form-group">
+          <label>Contact Person DOB</label>
+          <input type="date" formControlName="DOB" [max]="maxDate" class="form-input date-input" />
+        </div>
+
+        <div class="form-group">
+          <label>
+            <span class="required">*</span> Primary Contact
+          </label>
+          <input type="text" formControlName="mobile1" placeholder="Primary contact" class="form-input" maxlength="10" (blur)="validatePrimaryContactNo($event)" />
+          <div class="error-message" *ngIf="mobile1.invalid && (mobile1.dirty || mobile1.touched)">
+            Field is required.
+          </div>
+          <div class="error-message" *ngIf="existingPrimaryContactNo">Mobile number already exists.</div>
+        </div>
+
+        <div class="form-group">
+          <label>Secondary Contact</label>
+          <input type="text" formControlName="mobile2" placeholder="Secondary contact" class="form-input" maxlength="10" />
+        </div>
+
+        <div class="form-group">
+          <label>Whatsapp No</label>
+          <input type="text" formControlName="whatsappNo" placeholder="Whatsapp No" class="form-input" maxlength="10" />
+        </div>
+      </div>
+
+      <!-- Row 3: State, District, Location, Agent Name -->
+      <div class="form-row">
+        <div class="form-group">
+          <label>
+            <span class="required">*</span> State
+          </label>
+          <div class="select-wrapper">
+            <select formControlName="state" class="form-select" (change)="onChangestate($event)">
+              <option [ngValue]="null">Uttarakhand</option>
+              <option *ngFor="let s of states" [value]="s._id">{{ s.name }}</option>
+            </select>
+            <div class="select-arrow">
+              <svg width="12" height="8" viewBox="0 0 12 8" fill="none">
+                <path d="M1 1.5L6 6.5L11 1.5" stroke="#666" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+          <div class="error-message" *ngIf="state.invalid && (state.dirty || state.touched)">
+            State is required.
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>
+            <span class="required">*</span> District
+          </label>
+          <div class="select-wrapper">
+            <select formControlName="district" class="form-select">
+              <option [ngValue]="null">Choose a district</option>
+              <option *ngFor="let d of districts" [value]="d._id">{{ d.name }}</option>
+            </select>
+            <div class="select-arrow">
+              <svg width="12" height="8" viewBox="0 0 12 8" fill="none">
+                <path d="M1 1.5L6 6.5L11 1.5" stroke="#666" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+          <div class="error-message" *ngIf="district.invalid && (district.dirty || district.touched)">
+            Please select the district
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>
+            <span class="required">*</span> Location
+          </label>
+          <input type="text" formControlName="location" placeholder="Location" class="form-input" />
+          <div class="error-message" *ngIf="location.invalid && (location.dirty || location.touched)">
+            Field is required.
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>
+            <span class="required">*</span> Agent Name
+          </label>
+          <input type="text" formControlName="agentName" placeholder="Agent name" class="form-input" />
+          <div class="error-message" *ngIf="agentName.invalid && (agentName.dirty || agentName.touched)">
+            Agent Name is required.
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 4: Pin Code, Address, Remarks -->
+      <div class="form-row">
+        <div class="form-group">
+          <label>Pin Code</label>
+          <input type="text" formControlName="pincode" placeholder="pin code" class="form-input" maxlength="6" />
+        </div>
+
+        <div class="form-group">
+          <label>Address</label>
+          <textarea formControlName="address" placeholder="Address" class="form-textarea"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Remarks</label>
+          <textarea formControlName="remarks" placeholder="Remarks..." class="form-textarea"></textarea>
+        </div>
+
+        <div class="form-group">
+          <!-- Empty space for layout balance -->
+        </div>
+      </div>
+
+      <!-- GST Checkbox -->
+      <div class="form-row">
+        <div class="form-group">
+          <div class="checkbox-wrapper">
+            <input type="checkbox" id="gst" class="form-checkbox" />
+            <label for="gst" class="checkbox-label">GST</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Save & Next Button -->
+      <div class="form-actions">
+        <button type="submit" class="btn-save-next">Save & Next</button>
+      </div>
+    </div>
+  </form>
+
+  <!-- Services and Location Section -->
+  <div *ngIf="switchType === 'services'" class="services-section">
+    <div class="location-container">
+      <h2 class="section-title">Location</h2>
+      
+      <!-- Location List -->
+      <div class="location-list" *ngIf="locations.length > 0">
+        <div class="location-item" *ngFor="let location of locations">
+          <div class="location-info">
+            <h4>{{ location.name }}</h4>
+            <p>{{ location.address }}</p>
+          </div>
+          <div class="location-actions">
+            <button type="button" class="btn-edit" (click)="editLocation(location)">Edit</button>
+            <button type="button" class="btn-delete" (click)="deleteLocation(location.id)">Delete</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- No Location State -->
+      <div class="no-location-state" *ngIf="locations.length === 0 && !isAddingLocation">
+        <p>No location added yet</p>
+      </div>
+
+      <!-- Add Location Form -->
+      <form *ngIf="isAddingLocation" [formGroup]="servicesForm" class="add-location-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Location Name</label>
+            <input type="text" formControlName="locationName" placeholder="Enter location name" class="form-input" />
+            <div class="error-message" *ngIf="locationName.invalid && (locationName.dirty || locationName.touched)">
+              Location name is required.
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Address</label>
+            <textarea formControlName="locationAddress" placeholder="Enter address" class="form-textarea"></textarea>
+            <div class="error-message" *ngIf="locationAddress.invalid && (locationAddress.dirty || locationAddress.touched)">
+              Address is required.
+            </div>
+          </div>
+        </div>
+        <div class="location-form-actions">
+          <button type="button" class="btn-cancel" (click)="cancelLocationAdd()">Cancel</button>
+          <button type="button" class="btn-save-location" (click)="saveLocation()">Save</button>
+        </div>
+      </form>
+
+      <!-- Add Location Button -->
+      <div class="add-location-wrapper" *ngIf="!isAddingLocation">
+        <button type="button" class="btn-add-location" (click)="addLocation()">+ Add Location</button>
+      </div>
+
+      <!-- Navigation Buttons -->
+      <div class="services-navigation">
+        <button type="button" class="btn-back" (click)="backToDetails()">Back</button>
+        <button type="button" class="btn-next" (click)="goToAccounts()">Next</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Accounts Section -->
+  <div *ngIf="switchType === 'accounts'" class="accounts-section">
+    <form [formGroup]="accountsForm" class="accounts-form">
+      <div class="accounts-container">
+        <!-- First Row: Account No, Holder's Name, Bank Name -->
+        <div class="accounts-form-row">
+          <div class="accounts-form-group">
+            <label class="accounts-label">Account No</label>
+            <input type="text" formControlName="accountNo" placeholder="Account no" class="accounts-input" />
+          </div>
+          <div class="accounts-form-group">
+            <label class="accounts-label">Holder's Name</label>
+            <input type="text" formControlName="holderName" placeholder="name" class="accounts-input" />
+          </div>
+          <div class="accounts-form-group">
+            <label class="accounts-label">Bank Name</label>
+            <input type="text" formControlName="bankName" placeholder="Bank" class="accounts-input" />
+          </div>
+        </div>
+
+        <!-- Second Row: Branch, IFSC, PAN No -->
+        <div class="accounts-form-row">
+          <div class="accounts-form-group">
+            <label class="accounts-label">Branch</label>
+            <input type="text" formControlName="branch" placeholder="Branch" class="accounts-input" />
+          </div>
+          <div class="accounts-form-group">
+            <label class="accounts-label">IFSC</label>
+            <input type="text" formControlName="ifsc" placeholder="IFSC" class="accounts-input" />
+          </div>
+          <div class="accounts-form-group">
+            <label class="accounts-label">PAN No</label>
+            <input type="text" formControlName="panNo" placeholder="PAN no" class="accounts-input" />
+          </div>
+        </div>
+
+        <!-- OR Divider -->
+        <div class="or-divider">
+          <span>(OR)</span>
+        </div>
+
+        <!-- Third Row: Gpay No -->
+        <div class="accounts-form-row">
+          <div class="accounts-form-group">
+            <label class="accounts-label">Gpay No</label>
+            <input type="text" formControlName="gpayNo" placeholder="Gpay no" class="accounts-input" />
+          </div>
+          <div class="accounts-form-group"></div>
+          <div class="accounts-form-group"></div>
+        </div>
+
+        <!-- Form Actions -->
+        <div class="accounts-form-actions">
+          <button type="button" class="btn-back" (click)="backToServices()">Back</button>
+          <button type="button" class="btn-save-accounts" (click)="saveAccounts()">Save</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

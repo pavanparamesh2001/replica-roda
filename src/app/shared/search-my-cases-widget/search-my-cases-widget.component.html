@@ -1,0 +1,30 @@
+<div class="bg-green-50 p-4 rounded-lg">
+  <!-- 🔍 Filter Input Row -->
+  <div class="flex flex-wrap gap-4 mb-6">
+    <input [(ngModel)]="filters.caseId" class="input-box" placeholder="Case ID" />
+    <input [(ngModel)]="filters.vehicleNumber" class="input-box" placeholder="Vehicle Number" />
+    <input [(ngModel)]="filters.policyNumber" class="input-box" placeholder="Policy Number" />
+    <input [(ngModel)]="filters.contactNumber" class="input-box" placeholder="Contact Number" />
+    <input [(ngModel)]="filters.caseSource" class="input-box" placeholder="Select Source" />
+    <input [(ngModel)]="filters.agent" class="input-box" placeholder="Select Agent" />
+    <input [(ngModel)]="filters.startDate" type="date" class="input-box" />
+    <input [(ngModel)]="filters.endDate" type="date" class="input-box" />
+    <button
+      (click)="emitSearch()"
+      class="bg-blue-700 text-white px-5 py-2 rounded hover:bg-blue-800 transition">
+      Search
+    </button>
+  </div>
+
+  <!-- 🔘 Status Filter Buttons -->
+  <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-7 gap-4">
+    <button
+      *ngFor="let status of statusFilters"
+      (click)="applyStatusFilter(status.value)"
+      class="filter-btn text-white py-2 px-3 rounded-md"
+      [ngClass]="status.class">
+      {{ status.label }}
+    </button>
+  </div>
+</div>
+

@@ -1,0 +1,100 @@
+<!-- Policy Search Widget Component -->
+<div class="px-6 mb-8">
+  <div class="w-full mx-auto">
+    <div class="divide-y divide-gray-200 overflow-hidden rounded-lg bg-white shadow-md p-6">
+      <div class="grid grid-cols-6 gap-6">
+        
+        <!-- Case ID -->
+        <div class="mt-5 mb-6">
+          <input type="text" (keyup.enter)="search()" [(ngModel)]="caseId"
+            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-3"
+            placeholder="Case ID" />
+        </div>
+        
+        <!-- Vehicle Number -->
+        <div class="mt-5 mb-6">
+          <input type="text" (keyup.enter)="search()" [(ngModel)]="vehicleNumber"
+            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-3"
+            placeholder="Vehicle Number" />
+        </div>
+
+        <!-- Policy Number -->
+        <div class="mt-5 mb-6">
+          <input type="text" (keyup.enter)="search()" [(ngModel)]="policyNumber"
+            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-3"
+            placeholder="Policy Number" />
+        </div>
+
+        <!-- Contact Number -->
+        <div class="mt-5 mb-6">
+          <input type="text" (keyup.enter)="search()" [(ngModel)]="contactNumber"
+            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-3"
+            placeholder="Contact Number" />
+        </div>
+
+        <!-- Select Source Dropdown -->
+        <div class="mt-5 mb-6">
+          <select [(ngModel)]="selectedSource"
+            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-3">
+            <option value="" disabled selected>Select Source</option>
+            <option value="Roda Premium">Roda Premium</option>
+            <option value="Roda Subscription">Roda Subscription</option>
+            <option value="walk-in">Roda Goodwill Service</option>
+            <option value="email">Premium</option>
+          </select>
+        </div>
+
+        <!-- Select Agent Dropdown -->
+        <div class="mt-5 mb-6">
+          <select [(ngModel)]="selectedAgent"
+            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-3">
+            <option value="" disabled selected>Select Agent</option>
+            <option value="agent1">Agent 1</option>
+            <option value="agent2">Agent 2</option>
+            <option value="agent3">Agent 3</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Second Row for Date Fields and Search Button -->
+      <div class="grid grid-cols-4 items-end gap-6 mt-4">
+        <!-- Start Date -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">Start Date *</label>
+          <input type="date" [(ngModel)]="startDate"
+            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg 
+                   focus:ring-blue-500 focus:border-blue-500 block w-full p-3"
+            placeholder="dd-mm-yyyy" />
+        </div>
+
+        <!-- End Date -->
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-2">End Date *</label>
+          <input type="date" [(ngModel)]="endDate"
+            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg 
+                   focus:ring-blue-500 focus:border-blue-500 block w-full p-3"
+            placeholder="dd-mm-yyyy" />
+        </div>
+
+        <!-- Search Button -->
+        <div>
+          <button (click)="search()"
+            class="text-white bg-blue-900 hover:bg-blue-800 focus:ring-4 focus:outline-none 
+                   focus:ring-blue-300 font-medium rounded-lg text-sm w-full px-6 py-3 text-center">
+            Search
+          </button>
+        </div>
+
+        <!-- Clear Button -->
+        <div class="flex justify-start">
+          <svg (click)="clear()" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 26 26" fill="currentColor"
+            class="w-10 h-10 text-gray-600 hover:text-gray-800 cursor-pointer">
+            <path fill-rule="evenodd"
+              d="M4.755 10.059a7.5 7.5 0 0112.548-3.364l1.903 1.903h-3.183a.75.75 0 100 1.5h4.992a.75.75 0 00.75-.75V4.356a.75.75 0 00-1.5 0v3.18l-1.9-1.9A9 9 0 003.306 9.67a.75.75 0 101.45.388zm15.408 3.352a.75.75 0 00-.919.53 7.5 7.5 0 01-12.548 3.364l-1.902-1.903h3.183a.75.75 0 000-1.5H2.984a.75.75 0 00-.75.75v4.992a.75.75 0 001.5 0v-3.18l1.9 1.9a9 9 0 0015.059-4.035.75.75 0 00-.53-.918z"
+              clip-rule="evenodd" />
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

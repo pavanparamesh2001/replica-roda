@@ -1,0 +1,71 @@
+/* accounts-analytics-table.component.css */
+
+/* Card hover effects */
+.bg-white:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  transition: all 0.2s ease-in-out;
+}
+
+/* Gradient backgrounds for icons */
+.bg-gradient-to-br {
+  background: linear-gradient(to bottom right, var(--tw-gradient-from), var(--tw-gradient-to));
+}
+
+/* Table animation */
+.table-enter {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.table-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: all 0.3s ease-out;
+}
+
+/* Custom button styles */
+button:focus {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .grid-cols-1 {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+  
+  .md\:grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1024px) {
+  .lg\:grid-cols-5 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Table row hover effect */
+tbody tr:hover {
+  background-color: #f9fafb;
+}
+
+/* Loading state (if needed) */
+.loading {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* Card metric number styling */
+.text-2xl {
+  font-weight: 700;
+  color: #111827;
+}
+
+/* Icon styling */
+svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}

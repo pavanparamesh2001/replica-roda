@@ -1,0 +1,136 @@
+<div class="sidebar-container">
+  <!-- Sidebar -->
+  <div class="fixed top-0 left-0 h-screen w-56 bg-gradient-to-br from-slate-900 via-blue-900 to-slate-800 text-white shadow-2xl z-40 transition-all duration-300 border-r border-slate-700/50">
+    
+    <!-- Logo Section -->
+    <div class="logo-section p-6 border-b border-slate-700/30 relative">
+      <div class="flex items-center justify-center mb-2">
+        <div class="relative">
+          <img src="assets/images/log.png" alt="Logo" class="h-12 w-auto filter brightness-110" />
+          <div class="absolute -inset-1 bg-gradient-to-r from-blue-400 to-cyan-400 rounded-lg blur opacity-20 animate-pulse"></div>
+        </div>
+      </div>
+      <div class="text-center">
+        <!-- Add any additional logo text here if needed -->
+      </div>
+    </div>
+
+    <!-- Navigation Menu -->
+    <nav class="flex flex-col px-3 py-4 space-y-1 overflow-y-auto scrollbar-thin scrollbar-thumb-slate-600 scrollbar-track-transparent">
+      
+      <!-- Analytics Vendors -->
+      <!-- Analytics Vendors -->
+<a routerLink="/accountant/accounts-table"
+   class="nav-item group flex items-center gap-2 px-3 py-2.5 rounded-xl 
+          transition-all duration-300 hover:bg-gradient-to-r 
+          hover:from-blue-600/20 hover:to-cyan-600/20 
+          hover:shadow-lg hover:shadow-blue-500/20 hover:translate-x-1">
+   <i class="fas fa-chart-line"></i>
+   <span>Agent Analytics</span>
+</a>
+
+      <!-- Accounts -->
+    <a routerLink="/accountant/accounts"
+   class="nav-item group flex items-center gap-2 px-3 py-2.5 rounded-xl transition-all duration-300 hover:bg-gradient-to-r hover:from-blue-600/20 hover:to-cyan-600/20 hover:shadow-lg hover:shadow-blue-500/20 hover:translate-x-1">
+  <div class="icon-wrapper">
+    <i class="fas fa-wallet text-emerald-400 group-hover:text-emerald-300 transition-colors duration-300"></i>
+  </div>
+  <span class="font-medium text-sm group-hover:text-cyan-100 transition-colors duration-300">Accounts</span>
+  <div class="ml-auto opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+    <i class="fas fa-chevron-right text-xs text-cyan-400"></i>
+  </div>
+</a>
+
+      <!-- Case List -->
+      <a routerLink="/accountant/casetable" 
+         class="nav-item group flex items-center gap-2 px-3 py-2.5 rounded-xl transition-all duration-300 hover:bg-gradient-to-r hover:from-blue-600/20 hover:to-cyan-600/20 hover:shadow-lg hover:shadow-blue-500/20 hover:translate-x-1">
+        <div class="icon-wrapper">
+          <i class="fas fa-list-alt text-purple-400 group-hover:text-purple-300 transition-colors duration-300"></i>
+        </div>
+        <span class="font-medium text-sm group-hover:text-cyan-100 transition-colors duration-300">Case List</span>
+        <div class="ml-auto opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+          <i class="fas fa-chevron-right text-xs text-cyan-400"></i>
+        </div>
+      </a>
+
+      <!-- Service List -->
+      <a routerLink="/accountant/service-dashboard" 
+         class="nav-item group flex items-center gap-2 px-3 py-2.5 rounded-xl transition-all duration-300 hover:bg-gradient-to-r hover:from-blue-600/20 hover:to-cyan-600/20 hover:shadow-lg hover:shadow-blue-500/20 hover:translate-x-1">
+        <div class="icon-wrapper">
+          <i class="fas fa-cog text-orange-400 group-hover:text-orange-300 transition-colors duration-300"></i>
+        </div>
+        <span class="font-medium text-sm group-hover:text-cyan-100 transition-colors duration-300">Service List</span>
+        <div class="ml-auto opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+          <i class="fas fa-chevron-right text-xs text-cyan-400"></i>
+        </div>
+      </a>
+
+      <!-- Vendor List -->
+      <a routerLink="/accountant/vendor-list" 
+         class="nav-item group flex items-center gap-2 px-3 py-2.5 rounded-xl transition-all duration-300 hover:bg-gradient-to-r hover:from-blue-600/20 hover:to-cyan-600/20 hover:shadow-lg hover:shadow-blue-500/20 hover:translate-x-1">
+        <div class="icon-wrapper">
+          <i class="fas fa-users text-indigo-400 group-hover:text-indigo-300 transition-colors duration-300"></i>
+        </div>
+        <span class="font-medium text-sm group-hover:text-cyan-100 transition-colors duration-300">Vendor List</span>
+        <div class="ml-auto opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+          <i class="fas fa-chevron-right text-xs text-cyan-400"></i>
+        </div>
+      </a>
+
+      <!-- Vendor Services -->
+      <a routerLink="/accountant/vendor-service-location-list" 
+         class="nav-item group flex items-center gap-2 px-3 py-2.5 rounded-xl transition-all duration-300 hover:bg-gradient-to-r hover:from-blue-600/20 hover:to-cyan-600/20 hover:shadow-lg hover:shadow-blue-500/20 hover:translate-x-1">
+        <div class="icon-wrapper">
+          <i class="fas fa-tools text-teal-400 group-hover:text-teal-300 transition-colors duration-300"></i>
+        </div>
+        <span class="font-medium text-sm group-hover:text-cyan-100 transition-colors duration-300">Vendor Services</span>
+        <div class="ml-auto opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+          <i class="fas fa-chevron-right text-xs text-cyan-400"></i>
+        </div>
+      </a>
+
+      <!-- Analytics -->
+      <a routerLink="/accountant/accounts-analytics" 
+         class="nav-item group flex items-center gap-2 px-3 py-2.5 rounded-xl transition-all duration-300 hover:bg-gradient-to-r hover:from-blue-600/20 hover:to-cyan-600/20 hover:shadow-lg hover:shadow-blue-500/20 hover:translate-x-1">
+        <div class="icon-wrapper">
+          <i class="fas fa-chart-line text-pink-400 group-hover:text-pink-300 transition-colors duration-300"></i>
+        </div>
+        <span class="font-medium text-sm group-hover:text-cyan-100 transition-colors duration-300">Analytics</span>
+        <div class="ml-auto opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+          <i class="fas fa-chevron-right text-xs text-cyan-400"></i>
+        </div>
+      </a>
+
+      <!-- Help -->
+      <a routerLink="/accountant/help" 
+         class="nav-item group flex items-center gap-2 px-3 py-2.5 rounded-xl transition-all duration-300 hover:bg-gradient-to-r hover:from-blue-600/20 hover:to-cyan-600/20 hover:shadow-lg hover:shadow-blue-500/20 hover:translate-x-1">
+        <div class="icon-wrapper">
+          <i class="fas fa-question-circle text-cyan-400 group-hover:text-cyan-300 transition-colors duration-300"></i>
+        </div>
+        <span class="font-medium text-sm group-hover:text-cyan-100 transition-colors duration-300">Help</span>
+        <div class="ml-auto opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+          <i class="fas fa-chevron-right text-xs text-cyan-400"></i>
+        </div>
+      </a>
+
+      <!-- Divider -->
+      <div class="border-t border-slate-700/50 my-4"></div>
+
+      <!-- Logout -->
+      <a routerLink="/auth/login" 
+         class="nav-item group flex items-center gap-2 px-3 py-2.5 rounded-xl transition-all duration-300 hover:bg-gradient-to-r hover:from-red-600/20 hover:to-pink-600/20 hover:shadow-lg hover:shadow-red-500/20 hover:translate-x-1">
+        <div class="icon-wrapper">
+          <i class="fas fa-sign-out-alt text-red-400 group-hover:text-red-300 transition-colors duration-300"></i>
+        </div>
+        <span class="font-medium text-sm group-hover:text-red-100 transition-colors duration-300">Logout</span>
+        <div class="ml-auto opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+          <i class="fas fa-chevron-right text-xs text-red-400"></i>
+        </div>
+      </a>
+
+    </nav>
+
+    <!-- Bottom Gradient Overlay -->
+    <div class="absolute bottom-0 left-0 right-0 h-8 bg-gradient-to-t from-slate-900 to-transparent pointer-events-none"></div>
+  </div>
+</div>

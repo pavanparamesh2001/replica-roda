@@ -1,0 +1,209 @@
+.login-page {
+  background: linear-gradient(135deg, #000000, #ffffff); /* black to white */
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  font-family: 'Segoe UI', sans-serif;
+  position: relative;
+  z-index: 1;
+}
+
+
+
+
+/* 🎉 Banner */
+.announcement-banner {
+  text-align: center;
+  margin-bottom: 2rem;
+  animation: fadeInDown 1s ease-in-out;
+}
+
+.announcement-banner img {
+  width: 100%;
+  max-width: 600px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.banner-title {
+  margin-top: 0.75rem;
+  font-size: 1.25rem;
+  font-weight: bold;
+  color: #222;
+}
+
+.banner-title span {
+  color: #2d7a5f;
+}
+
+/* Glass Card */
+.glass-card {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 1rem;
+  box-shadow: 0 8px 32px rgba(31, 38, 135, 0.2);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 2rem;
+  width: 100%;
+  max-width: 400px;
+  animation: fadeInUp 0.6s ease;
+}
+
+.logo-container {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.logo {
+  width: 80px;
+  margin-bottom: 0.5rem;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.form-group {
+  position: relative;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 1rem 0.75rem;
+  border: none;
+  border-radius: 0.5rem;
+  background: rgba(255, 255, 255, 0.4);
+  font-size: 1rem;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.form-group input:focus {
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.form-group label {
+  position: absolute;
+  top: 1rem;
+  left: 0.75rem;
+  font-size: 0.9rem;
+  color: #333;
+  pointer-events: none;
+  transition: 0.2s ease;
+}
+
+.form-group input:focus + label,
+.form-group input:not(:placeholder-shown) + label {
+  top: -0.6rem;
+  left: 0.65rem;
+  background: white;
+  padding: 0 0.25rem;
+  font-size: 0.75rem;
+  color: #000;
+  font-weight: 600;
+}
+
+.error-box {
+  background-color: rgba(255, 0, 0, 0.1);
+  color: red;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.submit-btn {
+  background: #28a745;
+  color: white;
+  padding: 0.75rem;
+  font-weight: bold;
+  border: none;
+  border-radius: 0.5rem;
+  transition: background 0.3s ease;
+  cursor: pointer;
+}
+
+.submit-btn:hover {
+  background: #218838;
+}
+
+.spinner {
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid white;
+  border-top: 2px solid transparent;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+  margin-right: 0.5rem;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* Glassy + Glowing Effect */
+.glow-card {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(20px);
+  border-radius: 16px;
+  padding: 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 0 20px rgba(0, 255, 170, 0.3),
+              0 0 40px rgba(0, 255, 170, 0.2),
+              0 0 80px rgba(0, 255, 170, 0.1);
+  transition: box-shadow 0.3s ease-in-out;
+  z-index: 10;
+}
+
+/* Subtle glowing animation */
+@keyframes pulse-glow {
+  0% {
+    box-shadow: 0 0 20px rgba(0, 255, 170, 0.3),
+                0 0 40px rgba(0, 255, 170, 0.2),
+                0 0 80px rgba(0, 255, 170, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(0, 255, 170, 0.5),
+                0 0 60px rgba(0, 255, 170, 0.4),
+                0 0 100px rgba(0, 255, 170, 0.2);
+  }
+  100% {
+    box-shadow: 0 0 20px rgba(0, 255, 170, 0.3),
+                0 0 40px rgba(0, 255, 170, 0.2),
+                0 0 80px rgba(0, 255, 170, 0.1);
+  }
+}
+
+.glow-card:hover {
+  animation: pulse-glow 3s infinite ease-in-out;
+}
+
+

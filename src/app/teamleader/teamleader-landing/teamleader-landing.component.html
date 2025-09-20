@@ -1,0 +1,122 @@
+
+<div class="teamleader-dashboard">
+  <!-- Header -->
+  <div class="dashboard-header bg-gradient-to-r from-indigo-600 to-purple-600 text-white p-6 rounded-lg shadow-lg mb-8">
+    <div class="flex items-center justify-between">
+      <div>
+        <h1 class="text-3xl font-bold mb-2">Team Leader Dashboard</h1>
+        <p class="text-indigo-100">Welcome back! Here's an overview of your team's performance</p>
+      </div>
+      <div class="text-right">
+        <p class="text-sm text-indigo-200">{{ currentDate | date:'fullDate' }}</p>
+        <p class="text-lg font-semibold">{{ currentDate | date:'shortTime' }}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats Cards -->
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+    
+    <!-- Total Cases Card -->
+    <div class="stats-card bg-white rounded-xl shadow-lg p-6 border-l-4 border-blue-500 hover:shadow-xl transition-shadow duration-300">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-sm font-medium text-gray-600 uppercase tracking-wide">Total Cases</p>
+          <p class="text-3xl font-bold text-gray-900">{{ dashboardStats.totalCases }}</p>
+        </div>
+        <div class="p-3 bg-blue-100 rounded-full">
+          <i class="fas fa-folder text-blue-600 text-xl"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- Active Cases Card -->
+    <div class="stats-card bg-white rounded-xl shadow-lg p-6 border-l-4 border-green-500 hover:shadow-xl transition-shadow duration-300">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-sm font-medium text-gray-600 uppercase tracking-wide">Active Cases</p>
+          <p class="text-3xl font-bold text-gray-900">{{ dashboardStats.activeCases }}</p>
+        </div>
+        <div class="p-3 bg-green-100 rounded-full">
+          <i class="fas fa-play-circle text-green-600 text-xl"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cancelled Cases Card -->
+    <div class="stats-card bg-white rounded-xl shadow-lg p-6 border-l-4 border-red-500 hover:shadow-xl transition-shadow duration-300">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-sm font-medium text-gray-600 uppercase tracking-wide">Cancelled Cases</p>
+          <p class="text-3xl font-bold text-gray-900">{{ dashboardStats.cancelledCases }}</p>
+        </div>
+        <div class="p-3 bg-red-100 rounded-full">
+          <i class="fas fa-times-circle text-red-600 text-xl"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- Assigned Today Card -->
+    <div class="stats-card bg-white rounded-xl shadow-lg p-6 border-l-4 border-purple-500 hover:shadow-xl transition-shadow duration-300">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-sm font-medium text-gray-600 uppercase tracking-wide">Assigned Today</p>
+          <p class="text-3xl font-bold text-gray-900">{{ dashboardStats.assignedToday }}</p>
+        </div>
+        <div class="p-3 bg-purple-100 rounded-full">
+          <i class="fas fa-user-plus text-purple-600 text-xl"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pending Assignment Card -->
+    <div class="stats-card bg-white rounded-xl shadow-lg p-6 border-l-4 border-yellow-500 hover:shadow-xl transition-shadow duration-300">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-sm font-medium text-gray-600 uppercase tracking-wide">Pending Assignment</p>
+          <p class="text-3xl font-bold text-gray-900">{{ dashboardStats.pendingAssignment }}</p>
+        </div>
+        <div class="p-3 bg-yellow-100 rounded-full">
+          <i class="fas fa-clock text-yellow-600 text-xl"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- Completed Today Card -->
+    <div class="stats-card bg-white rounded-xl shadow-lg p-6 border-l-4 border-teal-500 hover:shadow-xl transition-shadow duration-300">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-sm font-medium text-gray-600 uppercase tracking-wide">Completed Today</p>
+          <p class="text-3xl font-bold text-gray-900">{{ dashboardStats.completedToday }}</p>
+        </div>
+        <div class="p-3 bg-teal-100 rounded-full">
+          <i class="fas fa-check-circle text-teal-600 text-xl"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent Activities -->
+  <div class="bg-white rounded-xl shadow-lg p-6">
+    <div class="flex items-center justify-between mb-6">
+      <h2 class="text-xl font-bold text-gray-900">Recent Activities</h2>
+      <button class="text-indigo-600 hover:text-indigo-800 font-medium text-sm">View All</button>
+    </div>
+    
+    <div class="space-y-4">
+      <div *ngFor="let activity of recentActivities" 
+           class="flex items-center p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors duration-200">
+        <div class="flex-shrink-0 mr-4">
+          <div class="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center">
+            <i [class]="activity.icon + ' ' + activity.color"></i>
+          </div>
+        </div>
+        <div class="flex-1">
+          <p class="text-sm font-medium text-gray-900">{{ activity.message }}</p>
+          <p class="text-xs text-gray-500 mt-1">{{ activity.time }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+ 

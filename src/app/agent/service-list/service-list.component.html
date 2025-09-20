@@ -1,0 +1,53 @@
+<!-- Pool Case Button -->
+<button *ngIf="poolCasesCount" (click)="navigateCasePoolEntries()"
+  class="animate-bounce inline-flex mt-10 ml-7 border border-red-800 items-center hover:pointer rounded-full text-base font-semibold px-3 py-1">
+  <svg xmlns="http://www.w3.org/2000/svg" class="mx-2 w-8 h-8" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+    stroke="currentColor">
+    <path stroke-linecap="round" stroke-linejoin="round"
+      d="M2.25 18.9L11.2514 306.4 3.07.11 95.0 8.15.4 51912.74-1.22m 0-1.5.94-2.28m5.94 2.281-2.28 5.941" />
+  </svg>
+  <span class="text-xl my-1 mx-4 font-bold">Pool Cases</span>
+  <span class="flex mx-4 justify-center h-3 w-3">
+    <span class="animate-ping absolute inline-flex h-4 w-4 rounded-full bg-white opacity-75"></span>
+    <span class="text-xl font-bold inline-flex justify-center items-center w-4 h-4 text-white rounded-full">
+      {{ poolCasesCount }}
+    </span>
+  </span>
+</button>
+
+<!-- Service Section -->
+<div class="py-6">
+  <div class="px-4 sm:px-6 lg:px-8">
+    <div class="sm:flex sm:items-center mb-8">
+      <div class="sm:flex-auto">
+        <h1 class="text-xl font-semibold text-gray-900">Services</h1>
+      </div>
+    </div>
+
+    <!-- Search Filters -->
+    <app-search-service-widget
+      [serviceId]="serviceId"
+      [caseServiceId]="caseServiceId"
+      [caseID]="caseID"
+      [vendorName]="vendorName"
+      [endDate]="endDate"
+      [status]="status"
+      [vendorCode]="vendorCode"
+      [startDate]="startDate"
+      (searchEvent)="searchVent($event)">
+    </app-search-service-widget>
+
+    <!-- Conditional Loader or List -->
+    <ng-template #loadingSkeleton>
+      <div class="text-center text-gray-500 py-4">Loading services...</div>
+    </ng-template>
+
+    <div *ngIf="caseServices && caseServices.length > 0; else loadingSkeleton">
+      <app-service-list-widget
+        [caseServices]="caseServices"
+        (accessService)="accessService($event)">
+      </app-service-list-widget>
+    </div>
+  </div>
+</div>
+

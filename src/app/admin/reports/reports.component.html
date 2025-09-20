@@ -1,0 +1,157 @@
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <!-- Header Section -->
+  <div class="mb-8">
+    <h2 class="text-2xl font-bold text-gray-900 mb-2">Report Generation</h2>
+    <p class="text-gray-600">Generate and download custom reports based on your selected criteria</p>
+  </div>
+
+  <!-- Main Card -->
+  <div class="bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden">
+    <!-- Card Header -->
+    <div class="bg-gradient-to-r from-blue-50 to-indigo-50 px-8 py-6 border-b border-gray-200">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center space-x-3">
+          <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-lg font-semibold text-gray-900">Configure Report Parameters</h3>
+            <p class="text-sm text-gray-600">Select your date range and report type</p>
+          </div>
+        </div>
+        
+        <!-- Refresh Button -->
+        <button 
+          (click)="onRefresh()" 
+          class="p-3 rounded-xl bg-white shadow-sm border border-gray-200 hover:bg-gray-50 hover:shadow-md transition-all duration-200 group"
+          title="Refresh"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5 text-gray-600 group-hover:text-blue-600 transition-colors duration-200">
+            <path fill-rule="evenodd"
+              d="M4.755 10.059a7.5 7.5 0 0112.548-3.364l1.903 1.903h-3.183a.75.75 0 100 1.5h4.992a.75.75 0 00.75-.75V4.356a.75.75 0 00-1.5 0v3.18l-1.9-1.9A9 9 0 003.306 9.67a.75.75 0 101.45.388zm15.408 3.352a.75.75 0 00-.919.53 7.5 7.5 0 01-12.548 3.364l-1.902-1.903h3.183a.75.75 0 000-1.5H2.984a.75.75 0 00-.75.75v4.992a.75.75 0 001.5 0v-3.18l1.9 1.9a9 9 0 0015.059-4.035.75.75 0 00-.53-.918z"
+              clip-rule="evenodd"
+            />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Form Content -->
+    <div class="p-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        
+        <!-- Start Date -->
+        <div class="space-y-3">
+          <label for="startDate" class="flex items-center text-sm font-semibold text-gray-800 uppercase tracking-wide">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-2 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+            Start Date *
+          </label>
+          <div class="relative">
+            <input 
+              type="date"
+              [(ngModel)]="startDate"
+              id="startDate"
+              name="startDate"
+              placeholder="dd-mm-yyyy"
+              class="w-full px-4 py-3 bg-gray-50 border-2 border-gray-200 rounded-xl text-gray-900 text-sm
+                     focus:ring-2 focus:ring-blue-500 focus:border-blue-500 focus:bg-white
+                     transition-all duration-200 hover:border-gray-300"
+            />
+          </div>
+        </div>
+
+        <!-- End Date -->
+        <div class="space-y-3">
+          <label for="endDate" class="flex items-center text-sm font-semibold text-gray-800 uppercase tracking-wide">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-2 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+            End Date *
+          </label>
+          <div class="relative">
+            <input 
+              type="date"
+              [(ngModel)]="endDate"
+              id="endDate"
+              name="endDate"
+              placeholder="dd-mm-yyyy"
+              class="w-full px-4 py-3 bg-gray-50 border-2 border-gray-200 rounded-xl text-gray-900 text-sm
+                     focus:ring-2 focus:ring-blue-500 focus:border-blue-500 focus:bg-white
+                     transition-all duration-200 hover:border-gray-300"
+            />
+          </div>
+        </div>
+
+        <!-- Report Type -->
+        <div class="space-y-3">
+          <label for="reportType" class="flex items-center text-sm font-semibold text-gray-800 uppercase tracking-wide">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-2 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 7a2 2 0 00-2 2v2m0 0V9a2 2 0 012-2m0 2a2 2 0 00-2 2v2m0 0a2 2 0 002 2h2m0 0V9a2 2 0 012-2h2m0 0V7a2 2 0 00-2-2" />
+            </svg>
+            Report Type *
+          </label>
+          <div class="relative">
+            <select 
+              [(ngModel)]="reportType"
+              id="reportType"
+              name="reportType"
+              class="w-full px-4 py-3 bg-gray-50 border-2 border-gray-200 rounded-xl text-gray-900 text-sm
+                     focus:ring-2 focus:ring-blue-500 focus:border-blue-500 focus:bg-white
+                     transition-all duration-200 hover:border-gray-300 appearance-none"
+            >
+              <option [ngValue]="null" disabled>Select Report Type</option>
+              <option value="case">Case Report</option>
+              <option value="vendor">Vendor Report</option>
+            </select>
+            <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+              <svg class="w-5 h-5 text-gray-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Section -->
+      <div class="flex items-center justify-between pt-6 border-t border-gray-200">
+        <div class="text-sm text-gray-500">
+          * Required fields
+        </div>
+        
+        <!-- Download Button -->
+        <button 
+          (click)="onDownload()"
+          class="inline-flex items-center px-8 py-3 bg-gradient-to-r from-blue-600 to-blue-700 
+                 hover:from-blue-700 hover:to-blue-800 text-white font-semibold rounded-xl
+                 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 
+                 transition-all duration-200 focus:outline-none focus:ring-4 focus:ring-blue-300"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+          Download Report
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Additional Info Card -->
+  <div class="mt-6 bg-blue-50 border border-blue-200 rounded-xl p-6">
+    <div class="flex items-start space-x-3">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-600 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+      </svg>
+      <div>
+        <h4 class="text-sm font-semibold text-blue-900 mb-1">Report Information</h4>
+        <p class="text-sm text-blue-700">
+          Reports are generated in PDF format and include all relevant data within the specified date range. 
+          Processing time may vary depending on the amount of data selected.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>

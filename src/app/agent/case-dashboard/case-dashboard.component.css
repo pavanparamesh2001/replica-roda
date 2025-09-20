@@ -1,0 +1,152 @@
+table th,
+table td {
+  padding: 4px 8px;
+}
+
+button svg {
+  stroke-width: 2;
+}
+
+textarea:focus {
+  outline: none;
+}
+
+/* Custom scrollbar for communication panel */
+.overflow-y-auto::-webkit-scrollbar {
+  width: 4px;
+}
+
+.overflow-y-auto::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 2px;
+}
+
+.overflow-y-auto::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 2px;
+}
+
+.overflow-y-auto::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Ensure equal margins and padding */
+.mx-auto.max-w-7xl {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Professional Neutral Icons */
+.gradient-icon, .gradient-icon-warning {
+  color: #6c757d !important;
+  opacity: 0.8;
+}
+
+.gradient-icon:hover, .gradient-icon-warning:hover {
+  color: #495057 !important;
+  opacity: 1;
+  transition: all 0.2s ease !important;
+}
+
+/* Professional Case Cancellation Button */
+.cancel-btn {
+  background: #dc3545 !important;
+  color: white !important;
+  border: 1px solid #dc3545 !important;
+  transition: all 0.2s ease !important;
+}
+
+.cancel-btn:hover:not(.disabled) {
+  background: #c82333 !important;
+  border-color: #c82333 !important;
+}
+
+.cancel-btn.disabled {
+  background: #f8f9fa !important;
+  color: #6c757d !important;
+  border: 1px solid #dee2e6 !important;
+  cursor: not-allowed !important;
+}
+
+/* Professional View Details Button */
+.view-details-btn {
+  background: #ffffff !important;
+  color: #495057 !important;
+  border: 1px solid #dee2e6 !important;
+  transition: all 0.2s ease !important;
+}
+
+.view-details-btn:hover {
+  background: #f8f9fa !important;
+  border-color: #adb5bd !important;
+}
+
+/* Clean Table Styling */
+.case-details-table th {
+  background: #f8f9fa !important;
+  border-color: #dee2e6 !important;
+  color: #495057 !important;
+  font-weight: 600 !important;
+}
+
+.case-details-table td {
+  border-color: #dee2e6 !important;
+  color: #212529 !important;
+}
+
+.case-details-table tbody tr:hover {
+  background: #f8f9fa !important;
+}
+
+/* Modal Styles */
+.custom-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;   /* Vertically center */
+  justify-content: center; /* Horizontally center */
+  z-index: 1050;
+}
+
+.custom-modal-content {
+  background: #fff;
+  border-radius: 8px;
+  max-width: 600px;
+  width: 90%;
+  padding: 1.5rem;
+  box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+  z-index: 1100;
+}
+
+.custom-modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  z-index: 1000;
+}
+
+.custom-modal-content .header {
+  padding: 1.5em;
+  border-bottom: 1px solid #e9ecef;
+  font-size: 1.2em;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+}
+
+.custom-modal-content .content {
+  padding: 1.5em;
+}
+
+.custom-modal-content .actions {
+  padding: 1em 1.5em;
+  border-top: 1px solid #e9ecef;
+  text-align: right;
+}

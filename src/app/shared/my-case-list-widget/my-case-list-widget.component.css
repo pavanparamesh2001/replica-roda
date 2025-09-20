@@ -1,0 +1,11 @@
+.case-table {
+  @apply min-w-full divide-y divide-gray-200;
+}
+
+.case-row {
+  @apply hover:bg-gray-50 transition-colors duration-150;
+}
+
+.status-badge {
+  @apply inline-flex px-2 py-1 text-xs font-semibold rounded-full;
+}

@@ -1,0 +1,209 @@
+<!-- Updated Template for MyCaseListWidgetComponent -->
+<div class="p-6 bg-gray-50 min-h-screen">
+
+ <div class="mb-6">
+    <div class="inline-flex items-center bg-red-600 text-white px-4 py-2 rounded-full shadow-lg animate-pulse">
+      <!-- Trending Up Icon -->
+      <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 20 20">
+        <path fill-rule="evenodd" d="M12 7a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0V8.414l-4.293 4.293a1 1 0 01-1.414 0L8 10.414l-4.293 4.293a1 1 0 01-1.414-1.414l5-5a1 1 0 011.414 0L11 10.586 14.586 7H12z" clip-rule="evenodd"></path>
+      </svg>
+      <span class="font-semibold text-lg">Pool Cases</span>
+      <span class="ml-3 bg-white text-red-600 px-2 py-1 rounded-full font-bold text-sm">{{ poolCasesCount }}</span>
+    </div>
+  </div>
+
+  <!-- Incidents Heading -->
+  <div class="mb-6">
+    <h1 class="text-2xl font-bold text-gray-800">Incidents</h1>
+  </div>
+
+  <!-- Policy Search Widget -->
+  <app-policy-search-widget (searchEvent)="onSearch($event)"></app-policy-search-widget>
+
+<!-- Case List Table -->
+<div class="pl-5">   
+  <h2 class="text-xl font-bold text-gray-800 mb-14">📋 My Cases</h2>      
+
+  <!-- Wrapper with rounded corners & overflow-hidden -->
+  <div class="overflow-x-auto rounded-xl shadow border border-gray-200 pt-4">
+    <table class="min-w-full bg-white text-sm">
+      <thead class="bg-gray-50 text-gray-700">
+        <tr>
+          <!-- Case ID -->
+          <th class="text-left px-4 py-3 font-medium rounded-tl-xl">
+            <div class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M3 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm0 4a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z" clip-rule="evenodd"></path>
+              </svg>
+              Case ID
+            </div>
+          </th>
+          
+          <!-- Name -->
+          <th class="text-left px-4 py-3 font-medium">Name</th>
+          <th class="text-left px-4 py-3 font-medium">Case Source</th>
+          <th class="text-left px-4 py-3 font-medium">Policy Number</th>
+          <th class="text-left px-4 py-3 font-medium">Status</th>
+          <th class="text-left px-4 py-3 font-medium">Created At</th>
+          <th class="text-left px-4 py-3 font-medium">Currently Handled By</th>
+          <th class="text-left px-4 py-3 font-medium">Feedback Rating</th>
+          <th class="text-left px-4 py-3 font-medium rounded-tr-xl">Details</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let caseItem of cases; let i = index" 
+            class="border-t border-gray-200 hover:bg-gray-50">
+          <td class="px-4 py-3 font-medium text-gray-900">{{ caseItem.caseId }}</td>
+          <td class="px-4 py-3">
+            <div class="flex flex-col">
+              <span class="font-medium text-gray-900">{{ caseItem.name }}</span>
+              <span class="text-gray-500 text-xs">{{ caseItem.phone }}</span>
+              <span class="text-yellow-500 text-xs" *ngIf="caseItem.hasBookmark">📁</span>
+            </div>
+          </td>
+          <td class="px-4 py-3">
+            <div class="flex flex-col">
+              <span class="uppercase text-gray-700 font-medium">{{ caseItem.caseSource }}</span>
+              <span class="text-red-600 font-semibold text-sm">{{ caseItem.sourceBy }}</span>
+            </div>
+          </td>
+          <td class="px-4 py-3 font-medium text-gray-900">
+            {{ caseItem.policyNumber || '--' }}
+          </td>
+          <td class="px-4 py-3">
+            <span class="px-3 py-1 rounded-full text-xs font-semibold"
+                  [ngClass]="getStatusClass(caseItem.status)">
+              {{ caseItem.status }}
+            </span>
+          </td>
+          <td class="px-4 py-3 text-gray-600">{{ caseItem.createdAt }}</td>
+          <td class="px-4 py-3 text-red-700 font-semibold">{{ caseItem.handler }}</td>
+          <td class="px-4 py-3 text-red-600 font-bold">{{ caseItem.feedback }}</td>
+          <td class="px-4 py-3">
+            <div class="flex items-center gap-2">
+              <button
+                class="px-3 py-1 bg-gray-100 rounded-full text-xs font-semibold 
+                       shadow-sm hover:shadow-md text-blue-800 hover:bg-gray-200 
+                       transition-all duration-200"
+                (click)="viewDetails(caseItem)">
+                DETAILED VIEW
+              </button>
+              <button class="text-gray-400 hover:text-gray-600"
+                      [routerLink]="['/agent/case-dashboard']">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                        d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14">
+                  </path>
+                </svg>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+ <!-- Pagination -->
+    <div class="flex items-center justify-between bg-white px-4 py-3 border-t border-gray-200">
+      <!-- Items per page -->
+      <div class="flex items-center gap-2">
+        <span class="text-sm text-gray-700">Items per page:</span>
+        <select [(ngModel)]="itemsPerPage" 
+                (change)="onItemsPerPageChange()"
+                class="border border-gray-300 rounded px-2 py-1 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+          <option value="5">5</option>
+          <option value="10">10</option>
+          <option value="25">25</option>
+          <option value="50">50</option>
+        </select>
+      </div>
+
+      <!-- Page info and navigation -->
+      <div class="flex items-center gap-4">
+        <!-- Page info -->
+        <span class="text-sm text-gray-700">
+          Page {{ currentPage }} of {{ totalPages }}
+        </span>
+
+        <!-- Navigation buttons -->
+        <div class="flex items-center gap-2">
+          <button 
+            (click)="goToPage(currentPage - 1)"
+            [disabled]="currentPage === 1"
+            class="px-3 py-1 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md 
+                   hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-white">
+            Previous
+          </button>
+          
+          <button 
+            (click)="goToPage(currentPage + 1)"
+            [disabled]="currentPage === totalPages"
+            class="px-3 py-1 text-sm font-medium text-white bg-blue-600 border border-blue-600 rounded-md 
+                   hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-blue-600">
+            Next
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<!-- ✅ Modal -->
+<div *ngIf="showModal" class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
+  <div class="bg-white w-full max-w-5xl p-6 rounded-lg shadow-lg overflow-y-auto max-h-screen relative">
+    
+    <!-- ❌ Close Button -->
+    <button
+      (click)="closeModal()"
+      class="absolute top-4 right-4 text-gray-500 hover:text-gray-700">
+      ❌
+    </button>
+
+    <!-- 🔷 Title -->
+    <h1 class="text-2xl font-bold text-center text-yellow-900 mb-6">Case Details</h1>
+
+    <!-- 🔍 Grid: Case Information -->
+   <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+  <ng-container *ngIf="selectedCase">
+    <div *ngFor="let item of [
+      { label: 'Case Id', value: selectedCase.caseId },
+      { label: 'Policy Number', value: selectedCase.policyNumber || '--' },
+      { label: 'Vehicle Number', value: selectedCase.vehicleNumber || 'kl1234' },
+      { label: 'Selling Dealer', value: selectedCase.sellingDealer },
+
+      { label: 'Vehicle Type', value: selectedCase.vehicleType },
+      { label: 'Customer Name', value: selectedCase.customerName },
+      { label: 'Customer No', value: selectedCase.customerNumber },
+      { label: 'Secondary Phone', value: selectedCase.secondaryPhone },
+
+      { label: 'Case Location', value: selectedCase.caseLocation },
+      { label: 'Location Type', value: selectedCase.locationType },
+      { label: 'Status', value: selectedCase.status },
+      { label: 'State', value: selectedCase.state },
+
+      { label: 'Odometer Reading', value: selectedCase.odometerReading },
+      { label: 'District', value: selectedCase.district },
+      { label: 'Agent Name', value: selectedCase.agentName },
+      { label: 'Vehicle Model', value: selectedCase.vehicleModel },
+
+      { label: 'Feedback', value: selectedCase.feedback },
+      { label: 'Issue', value: selectedCase.issue },
+      { label: 'Case Source', value: selectedCase.caseSource },
+      { label: 'Description', value: selectedCase.description }
+    ]">
+      <div class="bg-white border rounded p-4 shadow-sm">
+        <div class="text-xs text-gray-500">{{ item.label }}</div>
+        <div class="font-medium text-gray-800 break-words">{{ item.value }}</div>
+      </div>
+    </div>
+  </ng-container>
+</div>
+<!-- 📜 Case History Component -->
+<app-case-history-widget
+  *ngIf="selectedCase?.history"
+  [caseId]="selectedCase.caseId"
+  [history]="selectedCase.history">
+</app-case-history-widget>
+
+<div class="mt-10">
+ <app-communication-feed [caseId]="selectedCase?.caseId"></app-communication-feed>
+</div>

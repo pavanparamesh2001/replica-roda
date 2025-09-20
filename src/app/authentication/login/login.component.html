@@ -1,0 +1,49 @@
+<div class="login-page">
+  <!-- 🎉 Performer of the Month Banner -->
+  <div class="announcement-banner flex justify-center items-center">
+    <img
+      src="./assets/images/Meen.jpg"
+      alt="Performer of the Month"
+      class="w-64 h-64 rounded-xl shadow-xl transform transition-transform duration-700 hover:rotate-12 active:rotate-[360deg]"
+    />
+  </div>
+
+
+  <!-- Login Card -->
+  <div class="glass-card glow-card">
+    <!-- Logo and Animation -->
+    <div class="logo-container">
+      <img src="./assets/images/roda-logo.png" alt="Logo" class="logo" />
+     
+    </div>
+
+    <!-- Login Form -->
+    <form [formGroup]="loginForm" (ngSubmit)="login()" class="form">
+      <div class="form-group">
+        <input id="email" formControlName="email" type="email" required />
+        <label for="email">Email address</label>
+      </div>
+
+      <div class="form-group">
+        <input id="password" formControlName="password" type="password" required />
+        <label for="password">Password</label>
+      </div>
+
+      <div *ngIf="loginError" class="error-box">
+        {{ errorMessage }}
+      </div>
+
+      <button type="submit" [disabled]="isLoading" class="submit-btn">
+        <ng-container *ngIf="isLoading; else signInText">
+          <span class="spinner"></span> Logging In...
+        </ng-container>
+        <ng-template #signInText>Sign In</ng-template>
+      </button>
+    </form>
+  </div>
+</div>
+
+
+
+
+
